@@ -1,0 +1,16 @@
+# Rust's output directory
+target
+
+# Local settings
+.soroban
+.stellar
+
+# Testnet keys and local env
+.state/
+.env
+.env.*
+
+# Node
+node_modules/
+dist/
+.DS_Store

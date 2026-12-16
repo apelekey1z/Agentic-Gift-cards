@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agentic Gift Cards | ApkXchange</title>
+<link rel="icon" href="/assets/favicon.png">
+<link rel="stylesheet" href="/styles.css">
+<script>
+  try { document.documentElement.dataset.theme = localStorage.getItem("theme") ?? "dark"; } catch {}
+</script>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <span class="logo" role="img" aria-label="ApkXchange"></span>
+    <span class="product">Agentic Gift Cards</span>
+    <span class="pill warn">Testnet</span>
+    <a class="chip" id="wallet" target="_blank" rel="noreferrer" aria-label="View the wallet contract"></a>
+    <button class="round" id="theme" aria-label="Switch theme">
+      <svg class="to-light"><use href="/assets/icons.svg#sun"/></svg>
+      <svg class="to-dark"><use href="/assets/icons.svg#moon"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div>
+      <h1>Let AI Shop. Keep Control.</h1>
+      <p>Your agent buys gift cards on its own. Your wallet, a Stellar smart contract, refuses anything over your limits.</p>
+    </div>
+    <div class="fan" aria-hidden="true">
+      <div class="face" data-brand="steam"><span>Steam</span><b>$20</b></div>
+      <div class="face" data-brand="xbox"><span>Xbox</span><b>$15</b></div>
+      <div class="face" data-brand="psn"><span>PlayStation</span><b>$10</b></div>
+    </div>
+  </section>
+
+  <div class="loading" id="loading">Reading the wallet from Stellar…</div>
+
+  <div id="content" hidden>
+    <section class="panel overview" aria-label="Wallet overview">
+      <div>
+        <p class="label">Wallet Balance</p>
+        <p class="figure"><span class="num" id="balance"></span> <span class="unit">USDC</span></p>
+        <p class="fine">Held by the contract, not by the agent.</p>
+      </div>
+      <div>
+        <div class="line"><span class="label">Spent Today</span><span class="label num" id="percent"></span></div>
+        <div class="ticks" id="ticks" role="meter" aria-label="Agent spending today" aria-valuemin="0"></div>
+        <div class="line"><span class="num" id="spent"></span><span class="label">of <span class="num" id="per-day"></span></span></div>
+        <div class="line"><span class="label">Left Today</span><span class="num" id="left"></span></div>
+        <div class="line"><span class="label">Limit per Payment</span><span class="num" id="per-payment"></span></div>
+      </div>
+      <div>
+        <div class="line"><span class="label">Agent Access</span><span id="access-state"></span></div>
+        <p class="fine" id="access-note"></p>
+        <button class="btn" id="toggle"></button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="head">
+        <h2>Buy Gift Cards</h2>
+        <p>Press Buy to act as the AI agent. Codes are demo codes.</p>
+      </div>
+      <div class="cards" id="cards"></div>
+    </section>
+
+    <div class="split">
+      <section class="panel">
+        <div class="head"><h2>Recent Activity</h2><span class="count num" id="count"></span></div>
+        <p class="empty" id="empty">No activity yet. Buy a card to get started.</p>
+        <ul class="rows" id="activity"></ul>
+      </section>
+
+      <section class="panel attack">
+        <svg class="big"><use href="/assets/icons.svg#shield-warning"/></svg>
+        <h2>Try to Break It</h2>
+        <p>Imagine the agent is hijacked. It skips the shop and every check, and sends <span id="attack-amount"></span> straight to the network.</p>
+        <button class="btn white" id="attack">Force Payment</button>
+      </section>
+    </div>
+  </div>
+</main>
+
+<div class="toast" id="toast" role="status"></div>
+
+<dialog id="dialog" aria-labelledby="dialog-title">
+  <div class="stamp" id="stamp"><svg><use/></svg></div>
+  <h2 id="dialog-title"></h2>
+  <p id="dialog-text"></p>
+  <div class="code" id="code-box">
+    <code id="code"></code>
+    <button class="round" id="copy" aria-label="Copy code"><svg><use href="/assets/icons.svg#copy"/></svg></button>
+  </div>
+  <div class="actions">
+    <a class="btn quiet" id="dialog-link" target="_blank" rel="noreferrer">View on Stellar</a>
+    <button class="btn primary" id="dialog-close">Done</button>
+  </div>
+</dialog>
+
+<script type="module" src="/app.js"></script>
+</body>
+</html>

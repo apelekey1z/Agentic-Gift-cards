@@ -1,0 +1,34 @@
+{
+  "name": "agentic-gift-cards",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "demo": "tsx src/demo.ts",
+    "dashboard": "tsx src/dashboard.ts",
+    "setup": "tsx src/setup.ts",
+    "store": "tsx src/serve.ts",
+    "mcp": "tsx src/mcp.ts",
+    "wallet": "tsx src/owner.ts",
+    "test": "tsc -p . && tsx --test test/*.test.ts",
+    "build:contract": "cd .. && stellar contract build && cp target/wasm32v1-none/release/agent_wallet.wasm app/wasm/"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@stellar/stellar-sdk": "^17.5.0",
+    "@x402/core": "^2.34.0",
+    "@x402/express": "^2.34.0",
+    "@x402/fetch": "^2.34.0",
+    "@x402/stellar": "^2.34.0",
+    "express": "^5.3.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2"
+  }
+}
